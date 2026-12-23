@@ -1,0 +1,198 @@
+ * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+			font-family: system-ui, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            background-color: #FFE5D9;
+            color: #f5ebe0;
+            overflow-x: hidden;
+        }
+
+        
+        .container {
+            width: calc(100% -40px);
+            max-width: 1280px;
+            margin:0 auto;
+            
+        }
+
+        header {
+            background-color:#FFF6F0;
+            border-bottom: 1px solid #38282f;
+            padding: 16px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+      
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #ff758f;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        nav a {
+			
+            color: #e6d5c3;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 6px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        nav a:hover {
+            color: #ffffff;
+            background-color: #2e2026;
+        }
+
+      
+        main {
+            padding-top: 30px;
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 28px; 
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #fff8f0;
+        }
+
+     
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-width: 960px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+      
+        .product-card {
+            background-color: #FFF6F0;
+            border: 1px solid #3a2930;
+            border-radius: 12px;
+            padding: 16px;
+
+       
+            transition: transform 300ms ease-out, border-color 300ms ease-out, box-shadow 300ms ease-out;
+        }
+
+        /* Phần 5: Hiệu ứng khi rê chuột lên thẻ */
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: #ef4444; /* Màu đỏ */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+        }
+
+       
+        .product-card h3 {
+            font-size: 20px;
+            line-height: 1.2;
+            margin-bottom: 10px;
+            color: #fff3e6;
+        }
+
+       
+        .product-card img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+ 
+        .product-card p {
+            margin-top: 10px;
+            font-size: 12px; 
+            line-height: 1.5;
+            color: #cbb8a9;
+
+
+        }
+
+       
+
+
+        @media (min-width: 600px) {
+
+            .header-inner {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            h1 {
+                font-size: 30px;
+            }
+
+            .product-card p {
+                font-size: 14px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        
+        @media (min-width: 1024px) {
+            h1 {
+                font-size: 32px;
+            }
+
+            .product-card p {
+                font-size: 16px;
+            }
+
+         
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+		product-grid h1 {
+			width:30px;
+			height:30px;
+		}
+		product-grid h2 {
+			width:30px;
+			height:30px;
+			ojbect-fix:centre;
+		}
+		product-grid h3 {
+			width:50px;
+			height:50px;
+		}
+		product-grid h4 {
+			width:50px;
+			height:50px;
+		}
+		product-grid h5 {
+			width:50px;
+			height:50px;
+		}
+		product-grid h6 {
+			width:50px;
+			height:50px;
+		}
+		
