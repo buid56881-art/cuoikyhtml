@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio cá nhân của Bùi Thị Kiều Diễm - Sinh viên Công nghệ thông tin định hướng Backend Developer.">
+  <title>Portfolio — Bùi Thị Kiều Diễm</title>
+  <style>
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0A0F0D;
+      color: #ECFDF5;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      padding-bottom: 80px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    /* Trạng thái sáng khi đổi giao diện */
+    body.sang {
+      background: #F4FBF7;
+      color: #0F1714;
+    }
+
+    body.sang header,
+    body.sang footer,
+    body.sang .hop-chi-tiet {
+      background: #FFFFFF;
+      color: #0F1714;
+      border-color: #CBD5E1;
+    }
+	
+	body.sang .xemcv a {
+		background: #ECFDF5;
+		color: #065F46;
+		border-color: #34D399;
+		}
+
+	body.sang .xemcv a:hover {
+		background: #34D399;
+		color: #05120D;
+		border-color: #059669;
+		}
+	
+	body.sang .xemduan a,
+	body.sang .nut-chi-tiet {
+		background: #ECFDF5;
+		color: #065F46;
+		border-color: #34D399;
+		}
+
+	body.sang .xemduan a:hover,
+	body.sang .nut-chi-tiet:hover {
+		background: #34D399;
+		color: #05120D;
+		border-color: #059669;
+	}
+    body.sang .tuduy,
+    body.sang .kyluat,
+    body.sang .chudong,
+    body.sang .truongdaihoc,
+    body.sang .muctieungan,
+    body.sang .java,
+    body.sang .sql,
+    body.sang .html5,
+    body.sang .phantich,
+    body.sang .lamviecnhom,
+    body.sang .quanlythoigian,
+    body.sang .banhkeo,
+    body.sang .chuyendongbiendoi,
+    body.sang .webcuoiky,
+    body.sang .thang9,
+    body.sang .thang11,
+    body.sang .thang12,
+    body.sang .thang4,
+    body.sang .email,
+    body.sang .hosonghenghiepgit,
+    body.sang .bieumau {
+      background: #FFFFFF;
+      border-color: #CBD5E1;
+      color: #0F1714;
+    }
+
+    body.sang .bieumau label {
+      color: #0F1714;
+    }
+
+    body.sang .bieumau input,
+    body.sang .bieumau textarea {
+      background: #F8FAFC;
+      color: #0F1714;
+      border-color: #CBD5E1;
+    }
+
+    body.sang .quanlyduan a,
+    
+    body.sang nav a,
+    body.sang .footer-links a {
+      color: #1E293B;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: #0F1714;
+      padding: 15px 40px;
+      border-bottom: 1px solid #1E2E26;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      gap: 16px;
+    }
+
+    .logo {
+      width: 45px;
+      height: 45px;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 26px;
+    }
+
+    nav a {
+      display: inline-block;
+      text-decoration: none;
+      color: #9CA3AF;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    nav a:hover,
+    nav a.active {
+      color: #34D399;
+      transform: translateY(-3px);
+    }
+
+    .nhom-nut-header {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nut-nho {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid #34D399;
+      background: transparent;
+      color: #34D399;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .nut-nho:hover {
+      background: #34D399;
+      color: #05120D;
+    }
+
+    #nutMenu {
+      display: none;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid #34D399;
+      outline-offset: 2px;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    section {
+      padding: 60px 20px;
+      border-bottom: 1px solid #1E2E26;
+      scroll-margin-top: 90px;
+    }
+
+    h1 {
+      color: #34D399;
+      margin-bottom: 15px;
+      transition: color 0.1s ease;
+    }
+
+    h1:hover {
+      color: #6EE7B7;
+    }
+
+    .ten-chinh {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ECFDF5 0%, #6EE7B7 55%, #34D399 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    body.sang .ten-chinh {
+      background: linear-gradient(90deg, #065F46 0%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;/*chuyển chữ sang trong suốt không che background gradient phía sau*/
+    }
+
+    .daidien {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      margin: 25px 0;
+    }
+
+    .daidien img {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #34D399;
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+
+    .daidien img:hover {
+      transform: scale(1.15);
+    }
+
+    .lienheduan {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .lienheduan a {
+      padding: 12px 30px;
+      background: #34D399;
+      color: #05120D;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .lienheduan a:hover {
+      background-color: #10B981;
+      color: #FFFFFF;
+    }
+
+    .chudongtuduykiluat {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 12px 0;
+      gap: 10px;
+    }
+
+    .tuduy,
+    .kyluat,
+    .chudong {
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      padding: 12px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .tuduy:hover,
+    .kyluat:hover,
+    .chudong:hover {
+      transform: translateY(-3px);
+      border-color: #34D399;
+    }
+
+    .gioithieu {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+      align-items: stretch;
+    }
+
+    .truongdaihoc,
+    .muctieungan,
+    .java,
+    .sql,
+    .html5,
+    .phantich,
+    .lamviecnhom,
+    .quanlythoigian {
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .truongdaihoc,
+    .java,
+    .sql,
+    .phantich,
+    .lamviecnhom {
+      margin-bottom: 20px;
+    }
+
+    .chuyenmon-botro {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    /* Bộ lọc dự án */
+    .bo-loc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .nut-loc {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #1E2E26;
+      background: #111A16;
+      color: #ECFDF5;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nut-loc:hover,
+    .nut-loc.dang-chon {
+      background: #34D399;
+      color: #05120D;
+      border-color: #34D399;
+      font-weight: bold;
+    }
+
+    #D4 .quanlyduan span {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: #A7F3D0;
+      font-size: 0.8rem;
+      width: fit-content;
+    }
+
+    .quanlyduan {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .quanlyduan img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border: 2px solid #34D399;
+      border-radius: 15px;
+      margin-bottom: 10px;
+    }
+
+    .banhkeo,
+    .chuyendongbiendoi,
+    .webcuoiky {
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      padding: 12px 15px;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .banhkeo:hover,
+    .chuyendongbiendoi:hover,
+    .webcuoiky:hover {
+      transform: translateY(-4px);
+      border-color: #34D399;
+    }
+
+    .quanlyduan a {
+      text-decoration: none;
+      color: #ECFDF5;
+    }
+
+    .xemduan {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      justify-content: center;
+    }
+
+    .xemduan a,
+    .nut-chi-tiet {
+      background: #0C1310;
+      border: solid 1px #1E2E26;
+      border-radius: 15px;
+      padding: 8px 14px;
+      color: #ECFDF5;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .xemduan a:hover,
+    .nut-chi-tiet:hover {
+      transform: translateY(-3px);
+      color: #34D399;
+      border-color: #34D399;
+    }
+
+    /* Hộp thoại chi tiết dự án */
+    .nen-hop-thoai {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: grid;
+      place-items: center;
+      z-index: 2000;
+      padding: 16px;
+    }
+
+    .nen-hop-thoai[hidden] {
+      display: none;
+    }
+
+    .hop-chi-tiet {
+      background: #111A16;
+      border: 1px solid #34D399;
+      border-radius: 12px;
+      padding: 24px;
+      max-width: 520px;
+      width: 100%;
+    }
+
+    .hop-chi-tiet h2 {
+      color: #34D399;
+      margin-bottom: 10px;
+    }
+
+    .hop-chi-tiet p {
+      margin-bottom: 8px;
+    }
+
+    #nutDongHop {
+      float: right;
+    }
+
+    .hocvan {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .thang9,
+    .thang11,
+    .thang12,
+    .thang4 {
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: #0F1714;
+      padding: 16px 40px;
+      border-top: 1px solid #1E2E26;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      color: #9CA3AF;
+      font-size: 0.9rem;
+      z-index: 1000;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: #9CA3AF;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+
+    .footer-links a:hover {
+      color: #34D399;
+    }
+
+    .xemcv {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .xemcv a {
+      margin-top: 30px;
+      text-decoration: none;
+      color: #ECFDF5;
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      text-align: center;
+      padding: 10px 16px;
+      transition: transform 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .xemcv a:hover {
+      color: #34D399;
+      border-color: #34D399;
+      transform: translateY(-4px);
+    }
+
+    .lienhe {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+      align-items: start;
+    }
+
+    .email,
+    .hosonghenghiepgit {
+      background: #111A16;
+      border: solid 1px #1E2E26;
+      border-radius: 10px;
+      padding: 12px 15px;
+      text-align: center;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .hosonghenghiepgit {
+      margin-top: 20px;
+    }
+
+    .email:hover,
+    .hosonghenghiepgit:hover {
+      border-color: #34D399;
+      transform: translateY(-2px);
+    }
+
+    .bieumau {
+      display: flex;
+      gap: 10px;
+      flex-direction: column;
+      background: #0D1411;
+      border: solid 1px #1E2E26;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .bieumau label {
+      display: block;
+      font-size: 0.9rem;
+      color: #D1FAE5;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    .bieumau input,
+    .bieumau textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid #1E2E26;
+      background-color: #14211B;
+      color: #FFFFFF;
+      font-size: 0.95rem;
+      font-family: Arial, sans-serif;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .bieumau textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .bieumau input:hover,
+    .bieumau input:focus,
+    .bieumau textarea:hover,
+    .bieumau textarea:focus {
+      border-color: #34D399;
+      box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.2);
+    }
+
+    .guitinnhan button {
+      padding: 11px 20px;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      background-color: #34D399;
+      color: #05120D;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+    }
+
+    .guitinnhan button:hover {
+      background-color: #10B981;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      #nutMenu {
+        display: inline-block;
+      }
+
+      nav#menuChinh {
+        display: none;
+        width: 100%;
+      }
+
+      nav#menuChinh.mo {
+        display: block;
+      }
+
+      nav ul {
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 10px;
+      }
+
+      section {
+        padding: 40px 12px;
+        scroll-margin-top: 110px;
+      }
+
+      .daidien {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .daidien img:hover {
+        transform: none;
+      }
+
+      .chudongtuduykiluat,
+      .gioithieu,
+      .chuyenmon-botro,
+      .quanlyduan,
+      .lienhe,
+      .xemcv {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      footer {
+        padding: 12px 16px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="logo.png" alt="logo"></div>
+
+    <div class="nhom-nut-header">
+      <button type="button" id="nutMau" class="nut-nho">Sáng/Tối</button>
+      <button type="button" id="nutMenu" class="nut-nho" aria-expanded="false" aria-controls="menuChinh">Menu</button>
+    </div>
+
+    <nav id="menuChinh">
+      <ul>
+        <li><a href="#D1">Trang chủ</a></li>
+        <li><a href="#D2">Giới thiệu</a></li>
+        <li><a href="#D3">Kỹ năng</a></li>
+        <li><a href="#D4">Dự án</a></li>
+        <li><a href="#D5">Học vấn</a></li>
+        <li><a href="#D6">Liên hệ</a></li>
+        <li><a href="BUITHIKIEUDIEM.pdf" download="BUITHIKIEUDIEM.pdf">Tải CV</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="D1">
+      <h1>1. Trang chủ</h1>
+      <h2 class="ten-chinh">Bùi Thị Kiều Diễm</h2>
+      <div><strong>Vai trò định hướng nghề nghiệp:</strong> Sinh viên Công nghệ thông tin định hướng Backend </div>
+
+      <div class="daidien">
+        <img src="anhdaidien.jpg" alt="ảnh cá nhân">
+        <p>"Xin chào, mình là Bùi Thị Kiều Diễm. Mình là sinh viên ngành Công nghệ thông tin tại Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng, với định hướng phát triển trở thành một Backend Developer chuyên nghiệp."</p>
+      </div>
+
+      <div class="lienheduan">
+        <a href="#D4">Xem dự án</a>
+        <a href="#D6">Liên hệ</a>
+      </div>
+    </section>
+
+    <section id="D2">
+      <h1>2. Giới thiệu</h1>
+      <div class="gioithieu">
+        <div>
+          <h2>Nền tảng học tập & Định hướng phát triển</h2>
+          <p>Mình hiện là sinh viên ngành Công nghệ thông tin tại Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng. Ngay từ những học phần nhập môn về lập trình C/C++, cấu trúc dữ liệu và giải thuật, mình đã đặc biệt hứng thú với cách dữ liệu được tổ chức, xử lý và truyền tải phía sau mỗi ứng dụng. Bên cạnh mảng phát triển hệ thống và Backend, mình luôn chú trọng xây dựng giao diện Web chuẩn ngữ nghĩa, dễ sử dụng và tương thích đa thiết bị để mang lại trải nghiệm trọn vẹn cho người dùng. Mình tin rằng một kỹ sư phần mềm giỏi cần nắm chắc nền tảng khoa học máy tính, viết mã nguồn dễ bảo trì và không ngừng tự học qua từng đồ án môn học.</p>
+
+          <div class="chudongtuduykiluat">
+            <div class="tuduy">
+              <h3>Tư duy thuật toán</h3>
+              <p>Phân tích bài toán rõ ràng, tối ưu độ phức tạp và cấu trúc dữ liệu.</p>
+            </div>
+            <div class="kyluat">
+              <h3>Kỷ luật & Tỉ mỉ</h3>
+              <p>Chú trọng chất lượng mã nguồn, kiểm thử kỹ các trường hợp biên.</p>
+            </div>
+            <div class="chudong">
+              <h3>Chủ động tự học</h3>
+              <p>Nhanh chóng tiếp thu công nghệ mới, đọc tài liệu kỹ thuật mạch lạc.</p>
+            </div>
+          </div>
+        </div>
+        <div class="hocvanmuctieu">
+          <h2>Học vấn & Mục tiêu</h2>
+          <div class="truongdaihoc">
+            <p>Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng</p>
+            <p>Ngành: Công nghệ thông tin (Kỹ sư)</p>
+            <p>Thời gian học: 2025 – 2029</p>
+          </div>
+          <div class="muctieungan">
+            <p><strong>Mục tiêu nghề nghiệp ngắn hạn</strong></p>
+            <p>Hoàn thành xuất sắc các học phần chuyên ngành CSDL, Mạng máy tính và Lập trình Web; xây dựng trọn bộ 5+ dự án thực tế trên GitHub để sẵn sàng cho vị trí Thực tập sinh Backend / Fullstack Developer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="D3">
+      <h1>3. Kỹ năng</h1>
+      <h2>Kỹ năng chuyên môn & Kỹ năng bổ trợ</h2>
+      <div class="chuyenmon-botro">
+        <div class="chuyenmon">
+          <div class="java">
+            <h3>Java & Lập trình hướng đối tượng (OOP) — 85% (Tự đánh giá)</h3>
+            <p>Minh chứng: Thiết kế lớp đối tượng, kế thừa, đa hình và xử lý ngoại lệ trong ứng dụng quản lý.</p>
+          </div>
+          <div class="sql">
+            <h3>SQL & Thiết kế Cơ sở dữ liệu quan hệ — 90% (Tự đánh giá)</h3>
+            <p>Minh chứng: Chuẩn hóa lược đồ ERD, viết truy vấn JOIN, ràng buộc toàn vẹn dữ liệu.</p>
+          </div>
+          <div class="html5">
+            <h3>HTML5 & CSS3 (Flexbox, Grid, Responsive) — 85% (Tự đánh giá)</h3>
+            <p>Minh chứng: Xây dựng giao diện đa thiết bị 390px–1280px, chuẩn thẻ ngữ nghĩa HTML5.</p>
+          </div>
+        </div>
+        <div class="botro">
+          <div class="phantich">
+            <h3>Phân tích & Giải quyết vấn đề — 85% (Tự đánh giá)</h3>
+            <p>Minh chứng: Chia nhỏ yêu cầu lớn thành các module độc lập, khoanh vùng và sửa lỗi (debug) có hệ thống.</p>
+          </div>
+          <div class="lamviecnhom">
+            <h3>Làm việc nhóm & Giao tiếp kỹ thuật — 82% (Tự đánh giá)</h3>
+            <p>Minh chứng: Phân chia công việc rõ ràng qua Git, tổng hợp tài liệu và thuyết trình đồ án học phần.</p>
+          </div>
+          <div class="quanlythoigian">
+            <h3>Quản lý thời gian & Lập kế hoạch — 84% (Tự đánh giá)</h3>
+            <p>Minh chứng: Hoàn thành đúng hạn toàn bộ bài tập thực hành và dự án cuối kỳ theo từng cột mốc.</p>
+          </div>
+          <div class="xemcv">
+            <a href="BUITHIKIEUDIEM.pdf">Xem CV</a>
+            <a href="BUITHIKIEUDIEM.pdf" download="BUITHIKIEUDIEM.pdf">Tải CV</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="D4">
+      <h1>4. Dự án cá nhân</h1>
+
+      <div class="bo-loc">
+        <button type="button" class="nut-loc dang-chon" data-nhom="all">Tất cả</button>
+        <button type="button" class="nut-loc" data-nhom="web">Website</button>
+        <button type="button" class="nut-loc" data-nhom="ui">Giao diện / Hiệu ứng</button>
+      </div>
+
+      <div class="quanlyduan">
+        <article class="banhkeo" data-nhom="web"
+          data-ten="Catalog Bánh Kẹo Ngọt"
+          data-congnghe="HTML5, CSS3 Grid"
+          data-vaitro="Tự thiết kế bố cục lưới và thẻ sản phẩm"
+          data-mota="Bài toán: trưng bày sản phẩm gọn gàng chuẩn thương mại điện tử. Cách xử lý: dùng CSS Grid và tối ưu chiều cao ảnh.">
+          <img src="banhkeo.png" alt="bánh kẹo ngọt">
+          <p>Trang trưng bày danh sách sản phẩm bánh ngọt và kẹo với bố cục lưới (Product Grid) chuẩn thương mại điện tử.</p>
+          <span>Công nghệ: HTML5, CSS3 Grid</span>
+          <div class="xemduan">
+            <button type="button" class="nut-chi-tiet">Xem chi tiết</button>
+            <a href="https://github.com/buid56881-art/cuoikyhtml/tree/main/04_B%C3%99I%20TH%E1%BB%8A%20KI%E1%BB%80U%20DI%E1%BB%84M%20_CSS_BT7" target="_blank" rel="noopener noreferrer">Link Git</a>
+          </div>
+        </article>
+
+        <article class="chuyendongbiendoi" data-nhom="ui"
+          data-ten="Bộ thẻ chuyển động & biến đổi CSS"
+          data-congnghe="HTML5, CSS3, transform, @keyframes"
+          data-vaitro="Xây dựng hiệu ứng tương tác trực quan"
+          data-mota="Bài toán: minh họa các phép biến đổi không gian trong CSS như Scale, Rotate, Spin, Shake, Float phát sáng.">
+          <img src="biendoi.png" alt="chuyển động và biến đổi">
+          <p>Bộ thẻ trực quan minh họa kỹ thuật biến đổi không gian và chuyển động trong CSS (Scale, Rotate, Spin, Shake, Float).</p>
+          <span>Công nghệ: HTML5, CSS3, transform, @keyframes</span>
+          <div class="xemduan">
+            <button type="button" class="nut-chi-tiet">Xem chi tiết</button>
+            <a href="https://github.com/buid56881-art/cuoikyhtml/tree/main/04_B%C3%99I%20TH%E1%BB%8A%20KI%E1%BB%80U%20DI%E1%BB%84M%20_CSS_BT6" target="_blank" rel="noopener noreferrer">Link Git</a>
+          </div>
+        </article>
+
+        <article class="webcuoiky" data-nhom="web"
+          data-ten="Website Portfolio Cá Nhân"
+          data-congnghe="HTML5, CSS3, JavaScript thuần"
+          data-vaitro="Thiết kế giao diện, responsive và xử lý JS"
+          data-mota="Bài toán: giới thiệu bản thân, kỹ năng và dự án bằng web thuần. Đã xử lý menu mobile, lọc dự án, modal chi tiết, sáng/tối và form liên hệ.">
+          <img src="webcuoiky.png" alt="web cuối kỳ">
+          <p>Xây dựng website cuối kỳ giới thiệu bản thân, kỹ năng, dự án và biểu mẫu liên hệ bằng HTML/CSS/JS thuần.</p>
+          <span>Công nghệ: HTML5, CSS3, JavaScript</span>
+          <div class="xemduan">
+            <button type="button" class="nut-chi-tiet">Xem chi tiết</button>
+            <a href="https://github.com/buid56881-art" target="_blank" rel="noopener noreferrer">Link Git</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="D5">
+      <h1>5. Học vấn</h1>
+      <h2>Học vấn & Hoạt động rèn luyện</h2>
+      <div class="hocvan">
+        <div class="thang9">
+          <small>Tháng 09/2025</small>
+          <h3>Sinh viên chính quy ngành Công nghệ thông tin — Trường Đại học Sư phạm Kỹ thuật, Đại học Đà Nẵng</h3>
+          <p>Theo học chương trình đào tạo Kỹ sư CNTT, tập trung nền tảng Toán rời rạc, Lập trình căn bản, Cấu trúc dữ liệu & Giải thuật, CSDL và Mạng máy tính.</p>
+        </div>
+        <div class="thang12">
+          <small>Tháng 12/2025 – Tháng 01/2026</small>
+          <h3>Hoàn thành Đồ án Lập trình & Cấu trúc dữ liệu C++</h3>
+          <p>Thiết kế và cài đặt ứng dụng quản lý hồ sơ sinh viên bằng C++ sử dụng danh sách liên kết và giải thuật sắp xếp nhanh.</p>
+        </div>
+        <div class="thang4">
+          <small>Tháng 04/2026 – Tháng 06/2026</small>
+          <h3>Thực hành Thiết kế Cơ sở dữ liệu & Phân tích hệ thống</h3>
+          <p>Xây dựng mô hình ERD, chuẩn hóa dữ liệu và viết hệ thống truy vấn SQL quản lý thư viện với đầy đủ ràng buộc toàn vẹn.</p>
+        </div>
+        <div class="thang11">
+          <small>Tháng 09/2026 – Tháng 11/2026</small>
+          <h3>Xây dựng Website Portfolio Cá Nhân chuẩn Web thuần</h3>
+          <p>Tự tay thiết kế và lập trình website giới thiệu năng lực cá nhân bằng HTML5, CSS3 và JavaScript thuần không dùng framework.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="D6">
+      <h1>6. Liên hệ</h1>
+      <h2>Kênh kết nối trực tuyến</h2>
+      <p>Mình luôn sẵn sàng trao đổi về kiến thức lập trình, các dự án học tập hoặc cơ hội thực tập phát triển phần mềm.</p>
+      <div class="lienhe">
+        <div class="xemlienhe">
+          <div class="email">
+            <small>Email liên hệ</small>
+            <p>diembui886@gmail.com</p>
+          </div>
+          <div class="hosonghenghiepgit">
+            <small>Hồ sơ mã nguồn GitHub</small>
+            <p><a href="https://github.com/buid56881-art" target="_blank" rel="noopener noreferrer" style="color: #34D399; text-decoration: none;">github.com/buid56881-art</a></p>
+          </div>
+        </div>
+        <div class="dienbieumau">
+          <form class="bieumau" novalidate>
+            <div class="ten">
+              <label for="hovaten">Họ và tên</label>
+              <input type="text" id="hovaten" name="hovaten" placeholder="Ví dụ: Nguyễn Văn A">
+            </div>
+            <div class="diachiemail">
+              <label for="emailban">Địa chỉ email</label>
+              <input type="text" id="emailban" name="emailban" placeholder="Ví dụ: nguyenvana@gmail.com">
+            </div>
+            <div class="chude">
+              <label for="nhapchude">Chủ đề</label>
+              <input type="text" id="nhapchude" name="nhapchude" placeholder="Nhập chủ đề (tối thiểu 5 ký tự)">
+            </div>
+            <div class="gopy">
+              <label for="noidungtn">Góp ý</label>
+              <textarea id="noidungtn" name="noidungtn" placeholder="Nhập nội dung cần trao đổi (tối thiểu 20 ký tự)"></textarea>
+            </div>
+            <div class="guitinnhan">
+              <button type="submit">Gửi liên hệ</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Bùi Thị Kiều Diễm — Sinh viên CNTT (Định hướng Backend Developer)</p>
+    <div class="footer-links">
+      <a href="#D1">Lên đầu trang</a>
+      <a href="https://github.com/buid56881-art" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#D6">Liên hệ</a>
+    </div>
+  </footer>
+
+  <!-- Hộp thoại xem chi tiết dự án -->
+  <div id="hopThoai" class="nen-hop-thoai" hidden role="dialog" aria-modal="true" aria-labelledby="tieuDeHop">
+    <div class="hop-chi-tiet">
+      <button type="button" id="nutDongHop" class="nut-nho">Đóng</button>
+      <h2 id="tieuDeHop"></h2>
+      <p id="congNgheHop"></p>
+      <p id="vaiTroHop"></p>
+      <p id="moTaHop"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. Đổi giao diện Sáng / Tối và lưu vào máy
+    function doiMauNen() {
+      const nutMau = document.getElementById("nutMau");
+      const daLuu = localStorage.getItem("cheDoMau");
+
+      if (daLuu === "sang") {
+        document.body.classList.add("sang");
+      }
+
+      nutMau.addEventListener("click", function () {
+        const dangSang = document.body.classList.toggle("sang");
+        localStorage.setItem("cheDoMau", dangSang ? "sang" : "toi");
+      });
+    }
+
+    // 2. Mở / đóng menu trên điện thoại
+    function moMenu() {
+      const nutMenu = document.getElementById("nutMenu");
+      const menu = document.getElementById("menuChinh");
+
+      nutMenu.addEventListener("click", function () {
+        const dangMo = menu.classList.toggle("mo");
+        nutMenu.setAttribute("aria-expanded", dangMo);
+      });
+
+      menu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          menu.classList.remove("mo");
+          nutMenu.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // 3. Lọc dự án theo nhóm
+    function locDuAn() {
+      const cacNut = document.querySelectorAll(".nut-loc");
+      const cacThe = document.querySelectorAll(".quanlyduan article");
+
+      cacNut.forEach(function (nut) {
+        nut.addEventListener("click", function () {
+          const nhom = nut.dataset.nhom;
+
+          cacNut.forEach(function (n) {
+            n.classList.remove("dang-chon");
+          });
+          nut.classList.add("dang-chon");
+
+          cacThe.forEach(function (the) {
+            const hop = nhom === "all" || the.dataset.nhom === nhom;
+            the.style.display = hop ? "" : "none";
+          });
+        });
+      });
+    }
+
+    // 4. Mở / đóng hộp thoại chi tiết dự án (bấm nút hoặc phím Escape)
+    function moHopThoai() {
+      const nenHop = document.getElementById("hopThoai");
+      const nutDong = document.getElementById("nutDongHop");
+      const tieuDe = document.getElementById("tieuDeHop");
+      const congNghe = document.getElementById("congNgheHop");
+      const vaiTro = document.getElementById("vaiTroHop");
+      const moTa = document.getElementById("moTaHop");
+
+      function dongHop() {
+        nenHop.hidden = true;
+      }
+
+      document.querySelectorAll(".nut-chi-tiet").forEach(function (nut) {
+        nut.addEventListener("click", function () {
+          const the = nut.closest("article");
+          tieuDe.textContent = the.dataset.ten;
+          congNghe.textContent = "Công nghệ: " + the.dataset.congnghe;
+          vaiTro.textContent = "Vai trò: " + the.dataset.vaitro;
+          moTa.textContent = the.dataset.mota;
+          nenHop.hidden = false;
+          nutDong.focus();
+        });
+      });
+
+      nutDong.addEventListener("click", dongHop);
+      nenHop.addEventListener("click", function (e) {
+        if (e.target === nenHop) dongHop();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !nenHop.hidden) dongHop();
+      });
+    }
+
+    // 5. Kiểm tra biểu mẫu liên hệ
+    function kiemTraForm() {
+      const form = document.querySelector(".bieumau");
+      const oTen = document.getElementById("hovaten");
+      const oEmail = document.getElementById("emailban");
+      const oChuDe = document.getElementById("nhapchude");
+      const oNoiDung = document.getElementById("noidungtn");
+
+      const thongBao = document.createElement("p");
+      thongBao.style.marginTop = "10px";
+      thongBao.style.fontSize = "0.9rem";
+      form.appendChild(thongBao);
+
+      function xoaMauLoi() {
+        oTen.style.borderColor = "#1E2E26";
+        oEmail.style.borderColor = "#1E2E26";
+        oChuDe.style.borderColor = "#1E2E26";
+        oNoiDung.style.borderColor = "#1E2E26";
+      }
+
+      function baoLoi(oNhap, loi) {
+        oNhap.style.borderColor = "#F87171";
+        oNhap.focus();
+        thongBao.textContent = loi;
+        thongBao.style.color = "#FCA5A5";
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        xoaMauLoi();
+
+        const ten = oTen.value.trim();
+        const email = oEmail.value.trim();
+        const chuDe = oChuDe.value.trim();
+        const noiDung = oNoiDung.value.trim();
+        const mauEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+        if (ten.length < 2) return baoLoi(oTen, "Vui lòng nhập họ và tên (ít nhất 2 ký tự).");
+        if (!mauEmail.test(email)) return baoLoi(oEmail, "Địa chỉ email chưa hợp lệ (ví dụ: nguyenvana@gmail.com).");
+        if (chuDe.length < 5) return baoLoi(oChuDe, "Chủ đề cần tối thiểu 5 ký tự.");
+        if (noiDung.length < 20) return baoLoi(oNoiDung, "Nội dung góp ý cần tối thiểu 20 ký tự.");
+
+        thongBao.textContent = "Dữ liệu đã nhập hợp lệ. Đây là biểu mẫu mô phỏng, thông tin chưa được gửi.";
+        thongBao.style.color = "#34D399";
+        form.reset();
+      });
+    }
+
+    // Chạy tất cả chức năng
+    doiMauNen();
+    moMenu();
+    locDuAn();
+    moHopThoai();
+    kiemTraForm();
+  </script>
+</body>
+</html>
